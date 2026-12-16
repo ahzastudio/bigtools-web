@@ -1,7 +1,7 @@
 # DESIGN.md - BIG Downloader Toolbox
 
 ## Identity & Direction
-- **Product:** BIG Downloader Toolbox (`v4.0.8`) by Ahza Studio. Desktop GIS toolbox & plugin for QGIS (3.22-4.x), ArcGIS Pro, and ArcMap 10.x to batch download official Indonesian geospatial data (RBI, DEMNAS, BATNAS, Batas Wilayah, Peta Cetak RBI, ISO 19115-3 Metadata) from Badan Informasi Geospasial (BIG).
+- **Product:** BIG Downloader Toolbox (`v4.1.0`) by Ahza Studio. Desktop GIS toolbox & plugin for QGIS (3.22-4.x), ArcGIS Pro, and ArcMap 10.x to batch download official Indonesian geospatial data (RBI, DEMNAS, BATNAS, Batas Wilayah, Peta Cetak RBI, ISO 19115-3 Metadata) from Badan Informasi Geospasial (BIG).
 - **Audience:** Indonesian GIS engineers, cartographers, urban/regional planners, hydrographers, and spatial researchers.
 - **Visual Language:** Cartographic Editorial (inspired by Indonesian topographic map sheets, contour hairlines, clean technical catalog grids, and hydrographic dark mode).
 - **Dial:** `ENERGY 2 / RHYTHM 3 / MOTION 1`
@@ -35,7 +35,7 @@
 ## Typography
 - **Display / Headings:** `Plus Jakarta Sans` (600, 700, 800) - crisp geometric character with strong legibility for Indonesian technical headlines.
 - **Body / UI:** `IBM Plex Sans` (400, 500, 600) - engineered for technical tools, documentation, and dense GIS workflows.
-- **Technical Metadata / Code:** `IBM Plex Mono` (400, 500) - reserved strictly for real technical literals (`v4.0.8`, `EPSG:4326`, `1:25.000`, `NAMOBJ`, `WADMPR`, REST endpoints), never large decorative headings.
+- **Technical Metadata / Code:** `IBM Plex Mono` (400, 500) - reserved strictly for real technical literals (`v4.1.0`, `EPSG:4326`, `1:25.000`, `NAMOBJ`, `WADMPR`, REST endpoints), never large decorative headings.
 
 ## Identity Motif & Component Rules
 - Subtle vector topographic contour lines in the hero visual canvas (low-contrast architectural motif, not a full-page blueprint grid or glow orb).

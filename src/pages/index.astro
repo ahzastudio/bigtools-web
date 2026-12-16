@@ -22,18 +22,18 @@ import screenArcmap3 from '../assets/img/screenshot_arcmap_3.png';
 const tools = [
 	{
 		num: '01',
-		name: 'Login & Panduan Token INA-Geoportal',
-		spec: 'OAuth accessToken · Portal Tanah Air',
-		desc: 'Membuka halaman login Ina-Geoportal dan menampilkan langkah pengambilan accessToken sementara dari tab Network untuk dipakai pada alat unduhan.',
+		name: 'Login Otomatis INA-Geoportal',
+		spec: 'Cache Token Lokal · Tanpa Inspect (F12)',
+		desc: 'Membuka jendela browser khusus plugin untuk login akun INA-Geoportal, lalu menyimpan accessToken secara otomatis ke komputer sehingga kolom API Token di semua tool unduh boleh dikosongkan.',
 		guideHref: '/token_guide',
-		guideLabel: 'Panduan token',
+		guideLabel: 'Panduan login & token',
 		icon: 'key'
 	},
 	{
 		num: '02',
 		name: 'Download DEMNAS (Mosaic)',
 		spec: 'GeoTIFF · 0.27 arc-sec (~8,3 m)',
-		desc: 'Mengunduh tile Digital Elevation Model Nasional berdasarkan Grid Index dan area studi (AOI), lengkap dengan penggabungan mosaic, clip AOI, dan proyeksi CRS.',
+		desc: 'Mengunduh tile DEMNAS dengan indeks grid online otomatis dari server BIG, Filter Nama Grid dinamis sesuai irisan poligon AOI (termasuk Selected features only), penamaan output otomatis, mosaic, clip AOI, dan proyeksi CRS.',
 		guideHref: '/guide_demnas',
 		guideLabel: 'Panduan DEMNAS',
 		icon: 'elevation'
@@ -42,7 +42,7 @@ const tools = [
 		num: '03',
 		name: 'Download RBI (Batch)',
 		spec: 'Shapefile · 1:25.000 & 1:50.000',
-		desc: 'Mengunduh Peta Rupabumi Indonesia per kabupaten/kota secara massal melalui seleksi manual atau filter polygon AOI dengan deteksi provinsi otomatis.',
+		desc: 'Mengunduh Peta Rupabumi Indonesia per kabupaten/kota secara massal melalui seleksi manual atau filter polygon AOI dengan deteksi provinsi otomatis dan validasi integritas ZIP.',
 		guideHref: '/guide_rbi',
 		guideLabel: 'Panduan RBI',
 		icon: 'map'
@@ -51,7 +51,7 @@ const tools = [
 		num: '04',
 		name: 'Download BATNAS',
 		spec: 'GeoTIFF · Versi 1.1 & 1.5',
-		desc: 'Mengunduh data Batimetri Nasional perairan Indonesia dari Grid Index BATNAS, dilengkapi mekanisme coba ulang saat gagal dan opsi mosaic.',
+		desc: 'Mengunduh data Batimetri Nasional perairan Indonesia dari Grid Index BATNAS, dilengkapi validasi berkas GeoTIFF, mekanisme coba ulang saat gagal, dan opsi mosaic.',
 		guideHref: '/guide_batnas',
 		guideLabel: 'Panduan BATNAS',
 		icon: 'waves'
@@ -60,7 +60,7 @@ const tools = [
 		num: '05',
 		name: 'Download Batas Wilayah (REST API BIG)',
 		spec: 'Provinsi, Kab/Kota, Kecamatan, Desa',
-		desc: 'Menarik batas administrasi langsung dari layanan REST aktif BIG (BATAS_KABKOTA_AR, BATAS_KECAMATAN_AR, BATAS_DESAKEL_AR) dengan adaptive batching.',
+		desc: 'Menarik batas administrasi langsung dari layanan REST aktif BIG (BATAS_KABKOTA_AR, BATAS_KECAMATAN_AR, BATAS_DESAKEL_AR) secara paralel dengan 100% vertex asli dan adaptive chunking.',
 		guideHref: null,
 		guideLabel: null,
 		icon: 'boundary'
@@ -69,7 +69,7 @@ const tools = [
 		num: '06',
 		name: 'Download Peta Cetak RBI',
 		spec: 'Lembar peta cetak · Indeks area',
-		desc: 'Mengunduh lembar peta cetak RBI resmi dari portal BIG sesuai area kerja untuk referensi cetak dan verifikasi lapangan.',
+		desc: 'Mengunduh lembar peta cetak RBI resmi dari portal BIG sesuai area kerja menggunakan token tersimpan otomatis untuk referensi cetak dan verifikasi lapangan.',
 		guideHref: null,
 		guideLabel: null,
 		icon: 'sheet'
@@ -89,30 +89,30 @@ const workflowSteps = [
 	{
 		step: '01',
 		title: 'Pasang di software GIS',
-		desc: 'Pasang paket ZIP untuk QGIS (Plugin Manager), tambahkan berkas .pyt ke ArcGIS Pro, atau muat toolbox di ArcMap 10.x.'
+		desc: 'Pasang paket ZIP untuk QGIS (Plugin Manager), tambahkan berkas .pyt terenkripsi ke ArcGIS Pro, atau muat toolbox di ArcMap 10.x.'
 	},
 	{
 		step: '02',
-		title: 'Ambil token Ina-Geoportal',
-		desc: 'Buka Tool #1, login ke akun Tanah Air BIG, lalu salin nilai accessToken dari request signin pada Developer Tools (F12).'
+		title: 'Klik Login Otomatis',
+		desc: 'Jalankan Tool #1, klik Login Otomatis, lalu masuk ke akun Tanah Air BIG seperti biasa. Token langsung tersimpan tanpa perlu membuka Inspect (F12).'
 	},
 	{
 		step: '03',
-		title: 'Pilih grid atau batas wilayah',
-		desc: 'Muat layer Bahan Grid Index (DEMNAS/BATNAS) atau Batas Administrasi Kabupaten/Kota, lalu tentukan wilayah atau polygon AOI.'
+		title: 'Pilih AOI atau grid wilayah',
+		desc: 'Untuk DEMNAS cukup masukkan layer poligon AOI (daftar grid termuat otomatis dari server); untuk BATNAS dan RBI pilih Grid Index atau batas administrasi.'
 	},
 	{
 		step: '04',
 		title: 'Jalankan unduhan batch',
-		desc: 'Tentukan folder output, skala peta, atau proyeksi CRS opsional, lalu klik Run. Proses unduh, mosaic, dan clip berjalan otomatis.'
+		desc: 'Kosongkan kolom API Token, atur lokasi simpan atau proyeksi CRS opsional, lalu klik Run. Proses unduh, validasi berkas, mosaic, dan clip berjalan otomatis.'
 	}
 ];
 
 const qgisShots = [
-	{ src: screenDemnas, title: 'Download DEMNAS (Mosaic)', caption: 'QGIS · Tool #2: Unduh tile DEMNAS dengan mosaic otomatis, clip AOI, dan proyeksi CRS.' },
-	{ src: screenRbi, title: 'Download RBI (Batch)', caption: 'QGIS · Tool #3: Unduh Peta RBI skala 25K atau 50K per kabupaten/kota dengan filter AOI.' },
-	{ src: screenBatnas, title: 'Download BATNAS', caption: 'QGIS · Tool #4: Unduh Batimetri Nasional versi 1.1 atau 1.5 dengan opsi mosaic.' },
-	{ src: screenLogin, title: 'Login INA-Geoportal', caption: 'QGIS · Tool #1: Panduan langkah pengambilan accessToken dari tab Network.' }
+	{ src: screenDemnas, w: 980, h: 740, title: 'Download DEMNAS (Mosaic) v4.1.0', caption: 'QGIS · Tool #2: Filter Nama Grid dinamis sesuai irisan AOI (termasuk Selected features only) dan penamaan output otomatis.' },
+	{ src: screenLogin, w: 715, h: 347, title: 'Login Otomatis INA-Geoportal', caption: 'QGIS · Tool #1: Dialog Login Otomatis tanpa Inspect (F12) lengkap dengan indikator status token dan opsi hapus sesi.' },
+	{ src: screenRbi, w: 938, h: 846, title: 'Download RBI (Batch)', caption: 'QGIS · Tool #3: Unduh Peta RBI skala 25K atau 50K per kabupaten/kota dengan filter AOI.' },
+	{ src: screenBatnas, w: 936, h: 844, title: 'Download BATNAS', caption: 'QGIS · Tool #4: Unduh Batimetri Nasional versi 1.1 atau 1.5 dengan opsi mosaic.' }
 ];
 
 const proShots = [
@@ -153,7 +153,7 @@ const arcmapShots = [
 				<!-- Left editorial column -->
 				<div class="lg:col-span-5 space-y-6">
 					<p class="font-mono text-xs sm:text-sm font-medium text-accent">
-						Rilis v4.0.8 · QGIS 3.22-4.x · ArcGIS Pro · ArcMap 10.x
+						Rilis v4.1.0 · QGIS 3.22-4.x · ArcGIS Pro · ArcMap 10.x
 					</p>
 
 					<h1 class="font-display font-extrabold text-[clamp(2rem,4.4vw,3.15rem)] leading-[1.12] text-ink">
@@ -161,7 +161,7 @@ const arcmapShots = [
 					</h1>
 
 					<p class="text-base sm:text-lg text-ink-secondary leading-relaxed">
-						Satu toolbox desktop berisi 7 alat untuk mengunduh data resmi Badan Informasi Geospasial (RBI, DEMNAS, BATNAS, batas wilayah REST API, peta cetak RBI, dan metadata ISO 19115-3) secara batch langsung di area kerja GIS Anda.
+						Satu toolbox desktop berisi 7 alat untuk mengunduh data resmi Badan Informasi Geospasial (DEMNAS, RBI, BATNAS, batas wilayah REST API, peta cetak RBI, dan metadata ISO 19115-3) dengan Login Otomatis INA-Geoportal tanpa Inspect (F12).
 					</p>
 
 					<div class="flex flex-col sm:flex-row gap-3 pt-1">
@@ -169,7 +169,7 @@ const arcmapShots = [
 							href="#download"
 							class="min-h-[48px] px-6 inline-flex items-center justify-center rounded-md bg-accent hover:bg-accent-hover active:opacity-95 text-accent-ink text-sm sm:text-base font-semibold transition-colors"
 						>
-							Unduh Toolbox v4.0.8
+							Unduh Toolbox v4.1.0
 						</a>
 						<a
 							href="#tools"
@@ -208,9 +208,9 @@ const arcmapShots = [
 						<div class="bg-subtle/30 p-2 sm:p-3">
 							<Image
 								src={screenDemnas}
-								alt="Tangkapan layar Tool Download DEMNAS Mosaic di QGIS dengan pilihan DEMNAS Index Grid, Area of Interest, API Token, Clip DEM with AOI, dan Output CRS"
-								width={942}
-								height={854}
+								alt="Tangkapan layar Tool Download DEMNAS Mosaic v4.1.0 di QGIS dengan Filter Nama Grid dinamis sesuai irisan AOI, Selected features only, dan penamaan output otomatis"
+								width={980}
+								height={740}
 								loading="eager"
 								fetchpriority="high"
 								class="w-full h-auto block rounded-md border border-line/70"
@@ -218,7 +218,7 @@ const arcmapShots = [
 						</div>
 
 						<figcaption class="px-4 py-3 border-t border-line bg-surface flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted">
-							<span>Antarmuka asli plugin BIG Downloader di QGIS Processing Toolbox.</span>
+							<span>Antarmuka asli plugin BIG Downloader v4.1.0 di QGIS Processing Toolbox.</span>
 							<button
 								type="button"
 								class="gallery-trigger inline-flex items-center min-h-[44px] px-3 -my-2 rounded-md font-semibold text-accent hover:bg-accent-soft transition-colors"
@@ -251,13 +251,13 @@ const arcmapShots = [
 
 					<aside class="rounded-xl border border-line bg-surface p-5 space-y-3">
 						<div class="flex items-center justify-between gap-2">
-							<h3 class="font-display font-bold text-sm text-ink">Catatan Rilis v4.0.8</h3>
+							<h3 class="font-display font-bold text-sm text-ink">Catatan Rilis v4.1.0</h3>
 							<span class="font-mono text-xs text-accent font-medium">Terbaru</span>
 						</div>
 						<ul class="space-y-2 text-sm text-ink-secondary leading-relaxed list-disc pl-4">
-							<li>Pembaruan endpoint REST API Batas Wilayah BIG (<code class="font-mono text-xs text-ink">BATAS_KABKOTA_AR</code>, <code class="font-mono text-xs text-ink">BATAS_KECAMATAN_AR</code>, <code class="font-mono text-xs text-ink">BATAS_DESAKEL_AR</code>) guna mencegah galat HTTP 500.</li>
-							<li>Adaptive batching otomatis menyesuaikan ukuran permintaan saat server BIG melambat.</li>
-							<li>Kompatibel penuh dengan QGIS 3.22 hingga 4.x (PyQt6), ArcGIS Pro, dan ArcMap 10.x.</li>
+							<li><strong class="text-ink">Login Otomatis tanpa Inspect (F12):</strong> token INA-Geoportal disimpan ke cache lokal (<code class="font-mono text-xs text-ink">~/.big_downloader/token.json</code>) dan otomatis dipakai semua tool unduh.</li>
+							<li><strong class="text-ink">Filter Grid DEMNAS dinamis & auto-name:</strong> daftar grid mengikuti irisan poligon AOI (termasuk <code class="font-mono text-xs text-ink">Selected features only</code>), nama output terisi otomatis, serta validasi biner GeoTIFF dan ZIP.</li>
+							<li>Unduhan Batas Wilayah lebih cepat secara paralel dengan 100% vertex asli, verifikasi SSL penuh, dan kompatibel QGIS 3.22 hingga 4.x (PyQt6), ArcGIS Pro, serta ArcMap 10.x.</li>
 						</ul>
 						<a
 							href="https://github.com/ahzastudio/bigtools-web/releases"
@@ -362,7 +362,7 @@ const arcmapShots = [
 					href="/token_guide"
 					class="inline-flex items-center min-h-[44px] px-4 rounded-md border border-control/70 bg-surface hover:bg-canvas text-sm font-semibold text-ink transition-colors self-start md:self-auto"
 				>
-					Baca panduan ambil Token API
+					Baca panduan Login Otomatis
 				</a>
 			</div>
 
@@ -446,14 +446,14 @@ const arcmapShots = [
 							data-index={idx}
 							aria-label={`Perbesar tangkapan layar ${shot.title} di QGIS`}
 						>
-							<div class="bg-subtle/40 p-3 border-b border-line w-full">
+							<div class="bg-subtle/40 p-3 border-b border-line w-full flex items-center justify-center min-h-[220px]">
 								<Image
 									src={shot.src}
 									alt={shot.caption}
-									width={942}
-									height={854}
+									width={shot.w}
+									height={shot.h}
 									loading="lazy"
-									class="w-full h-auto block rounded border border-line/60"
+									class="w-full h-auto max-h-[340px] object-contain block rounded border border-line/60"
 								/>
 							</div>
 							<div class="p-4 flex items-center justify-between gap-3 w-full">
@@ -536,17 +536,17 @@ const arcmapShots = [
 		</div>
 	</section>
 
-	<!-- Section 5: Structured Download Center v4.0.8 -->
+	<!-- Section 5: Structured Download Center v4.1.0 -->
 	<section id="download" class="py-14 sm:py-20 lg:py-24 bg-subtle/60 border-t border-line">
 		<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
 			<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
 				<div class="space-y-2 max-w-2xl">
-					<p class="font-mono text-xs font-medium text-accent">Pusat Unduhan · v4.0.8</p>
+					<p class="font-mono text-xs font-medium text-accent">Pusat Unduhan · v4.1.0</p>
 					<h2 class="font-display font-bold text-2xl sm:text-3xl text-ink">
 						Pilih paket sesuai software GIS Anda.
 					</h2>
 					<p class="text-sm sm:text-base text-ink-secondary">
-						Seluruh paket tersedia gratis untuk penggunaan personal, riset, maupun proyek GIS. Memerlukan koneksi internet saat dijalankan untuk verifikasi rilis dan akses server BIG.
+						Seluruh paket v4.1.0 tersedia gratis untuk penggunaan personal, riset, maupun proyek GIS. Memerlukan koneksi internet saat dijalankan untuk verifikasi rilis dan akses server BIG.
 					</p>
 				</div>
 			</div>
@@ -568,21 +568,21 @@ const arcmapShots = [
 									class="w-8 h-8 object-contain"
 								/>
 							</div>
-							<span class="font-mono text-xs text-ink-muted">v4.0.8 · ZIP</span>
+							<span class="font-mono text-xs text-ink-muted">v4.1.0 · ZIP</span>
 						</div>
 						<div class="space-y-1.5">
 							<h3 class="font-display font-bold text-xl text-ink">QGIS Plugin</h3>
 							<p class="text-sm text-ink-secondary leading-relaxed">
-								Mendukung QGIS 3.22 hingga 3.44+ dan QGIS 4.x (PyQt6). Pasang lewat menu Plugins lalu Install from ZIP.
+								Mendukung QGIS 3.22 hingga 3.44+ dan QGIS 4.x (PyQt6). Pasang lewat menu Plugins lalu Install from ZIP (<code class="font-mono text-xs text-ink">big_downloader_toolbox-4.1.0.zip</code>).
 							</p>
 						</div>
 					</div>
 					<a
-						href="https://github.com/ahzastudio/bigtools-web/releases/latest/download/Toolbox.BIG.Downloader.QGIS.zip"
-						download
+						href="/assets/data/big_downloader_toolbox-4.1.0.zip"
+						download="big_downloader_toolbox-4.1.0.zip"
 						class="min-h-[46px] px-4 inline-flex items-center justify-center rounded-md bg-accent hover:bg-accent-hover text-accent-ink text-sm font-semibold transition-colors"
 					>
-						Unduh Plugin QGIS
+						Unduh Plugin QGIS v4.1.0
 					</a>
 				</div>
 
@@ -601,18 +601,18 @@ const arcmapShots = [
 									class="w-8 h-8 object-contain"
 								/>
 							</div>
-							<span class="font-mono text-xs text-ink-muted">v4.0.8 · PYT (ZIP)</span>
+							<span class="font-mono text-xs text-ink-muted">v4.1.0 · PYT (ZIP)</span>
 						</div>
 						<div class="space-y-1.5">
 							<h3 class="font-display font-bold text-xl text-ink">ArcGIS Pro</h3>
 							<p class="text-sm text-ink-secondary leading-relaxed">
-								Python Toolbox (Python 3) siap ditambahkan melalui Catalog Pane di ArcGIS Pro.
+								Python Toolbox terenkripsi (Python 3) dengan Login Otomatis dan Filter Grid DEMNAS, siap ditambahkan lewat Catalog Pane di ArcGIS Pro.
 							</p>
 						</div>
 					</div>
 					<a
-						href="https://github.com/ahzastudio/bigtools-web/releases/latest/download/Toolbox.BIG.Downloader.ArcGispro.zip"
-						download
+						href="/assets/data/Toolbox%20BIG%20Downloader%20ArcGispro.zip"
+						download="Toolbox.BIG.Downloader.ArcGispro.v4.1.0.zip"
 						class="min-h-[46px] px-4 inline-flex items-center justify-center rounded-md border border-control/70 bg-canvas hover:bg-subtle text-ink text-sm font-semibold transition-colors"
 					>
 						Unduh untuk ArcGIS Pro
@@ -634,18 +634,18 @@ const arcmapShots = [
 									class="w-8 h-8 object-contain"
 								/>
 							</div>
-							<span class="font-mono text-xs text-ink-muted">v4.0.8 · 10.x (ZIP)</span>
+							<span class="font-mono text-xs text-ink-muted">v4.1.0 · 10.x (ZIP)</span>
 						</div>
 						<div class="space-y-1.5">
 							<h3 class="font-display font-bold text-xl text-ink">ArcMap 10.x</h3>
 							<p class="text-sm text-ink-secondary leading-relaxed">
-								Toolbox khusus lingkungan Python 2.7 untuk pengguna ArcGIS Desktop / ArcMap 10.x.
+								Python Toolbox terenkripsi khusus Python 2.7 dengan dukungan Login Otomatis dan fitur v4.1.0 lengkap untuk ArcGIS Desktop / ArcMap 10.x.
 							</p>
 						</div>
 					</div>
 					<a
-						href="https://github.com/ahzastudio/bigtools-web/releases/latest/download/Toolbox.BIG.Downloader.ArcMap.zip"
-						download
+						href="/assets/data/Toolbox%20BIG%20Downloader%20ArcMap.zip"
+						download="Toolbox.BIG.Downloader.ArcMap.v4.1.0.zip"
 						class="min-h-[46px] px-4 inline-flex items-center justify-center rounded-md border border-control/70 bg-canvas hover:bg-subtle text-ink text-sm font-semibold transition-colors"
 					>
 						Unduh untuk ArcMap

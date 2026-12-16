@@ -47,31 +47,31 @@ import screenDemnas from '../assets/img/screenshot_demnas.png';
 				</li>
 
 				<li class="space-y-1.5">
-					<h3 class="font-display font-bold text-base sm:text-lg text-ink">2. Muat layer DEMNAS Index Grid</h3>
+					<h3 class="font-display font-bold text-base sm:text-lg text-ink">2. Pilih Mode Pengambilan Grid (Online atau Offline)</h3>
 					<p>
-						Tambahkan shapefile Grid Index DEMNAS ke kanvas peta. Jika belum memiliki berkas indeksnya, unduh paket <strong class="text-ink">Bahan Grid Index</strong> di <a href="/#download" class="text-hydro font-medium underline">Pusat Unduhan</a>.
+						Pilih <strong class="text-ink">Online (Otomatis dari Server)</strong> agar indeks DEMNAS diambil langsung dari server BIG tanpa perlu mengunduh shapefile indeks terpisah. Jika bekerja tanpa indeks online, pilih Mode Offline lalu muat paket <strong class="text-ink">Bahan Grid Index</strong> dari <a href="/#download" class="text-hydro font-medium underline">Pusat Unduhan</a>.
 					</p>
 				</li>
 
 				<li class="space-y-1.5">
-					<h3 class="font-display font-bold text-base sm:text-lg text-ink">3. Tentukan Area of Interest (AOI)</h3>
+					<h3 class="font-display font-bold text-base sm:text-lg text-ink">3. Tentukan Area of Interest (AOI) dan Filter Nama Grid</h3>
 					<p>
-						Pilih layer polygon area studi Anda (misalnya batas administrasi atau batas proyek). Jika ingin memakai fitur terpilih saja, centang <code class="font-mono text-xs bg-subtle px-1.5 py-0.5 rounded text-ink">Selected features only</code>.
+						Pilih layer poligon area studi Anda (jika ingin memakai fitur terpilih saja, centang <code class="font-mono text-xs bg-subtle px-1.5 py-0.5 rounded text-ink">Selected features only</code>). Daftar <strong class="text-ink">Filter Nama Grid DEMNAS</strong> akan langsung menampilkan seluruh tile yang beririsan dengan AOI Anda; centang grid tertentu atau kosongkan centang untuk mengunduh semua tile di area tersebut.
 					</p>
 				</li>
 
 				<li class="space-y-1.5">
-					<h3 class="font-display font-bold text-base sm:text-lg text-ink">4. Masukkan Token API</h3>
+					<h3 class="font-display font-bold text-base sm:text-lg text-ink">4. API Token (opsional jika sudah Login Otomatis)</h3>
 					<p>
-						Tempelkan token akses dari Ina-Geoportal. Lihat <a href="/token_guide" class="text-hydro font-medium underline">Panduan Token API</a> jika token belum tersedia atau sudah kedaluwarsa.
+						Kosongkan kolom API Token jika Anda sudah login lewat Tool #1 (<strong class="text-ink">Login INA-Geoportal</strong>). Lihat <a href="/token_guide" class="text-hydro font-medium underline">Panduan Login & Token API</a> bila token belum tersimpan atau sudah kedaluwarsa.
 					</p>
 				</li>
 
 				<li class="space-y-2">
-					<h3 class="font-display font-bold text-base sm:text-lg text-ink">5. Atur nama output, Clip AOI, dan proyeksi CRS</h3>
+					<h3 class="font-display font-bold text-base sm:text-lg text-ink">5. Periksa Output Name otomatis, Clip AOI, dan proyeksi CRS</h3>
 					<ul class="list-disc pl-5 space-y-1.5">
-						<li><strong class="text-ink">Output Name:</strong> nama berkas akhir tanpa ekstensi (misalnya <code class="font-mono text-xs bg-subtle px-1.5 py-0.5 rounded text-ink">DEMNAS_Output</code>).</li>
-						<li><strong class="text-ink">Clip DEM with AOI:</strong> aktifkan untuk memotong hasil mosaic tepat mengikuti batas polygon AOI.</li>
+						<li><strong class="text-ink">Output Name:</strong> terisi otomatis dari nama layer AOI (ditambah nomor grid bila hanya 1 grid dipilih) dan tetap bebas diubah manual.</li>
+						<li><strong class="text-ink">Clip DEM with AOI:</strong> aktifkan untuk memotong hasil mosaic tepat mengikuti batas poligon AOI.</li>
 						<li><strong class="text-ink">Output Coordinate System (opsional):</strong> tentukan proyeksi target seperti UTM zona lokal jika tidak ingin tetap di EPSG:4326.</li>
 					</ul>
 				</li>
@@ -88,15 +88,15 @@ import screenDemnas from '../assets/img/screenshot_demnas.png';
 				<div class="p-3">
 					<Image
 						src={screenDemnas}
-						alt="Tangkapan layar antarmuka Tool Download DEMNAS Mosaic di QGIS"
-						width={942}
-						height={854}
+						alt="Tangkapan layar antarmuka Tool Download DEMNAS Mosaic v4.1.0 di QGIS dengan Filter Nama Grid dinamis dan penamaan output otomatis"
+						width={980}
+						height={740}
 						loading="lazy"
 						class="w-full h-auto block rounded border border-line/70"
 					/>
 				</div>
 				<figcaption class="px-4 py-2.5 bg-subtle/80 border-t border-line text-xs text-ink-muted">
-					Antarmuka Tool #2 (Download DEMNAS Mosaic) di QGIS Processing Toolbox.
+					Antarmuka Tool #2 (Download DEMNAS Mosaic v4.1.0) di QGIS Processing Toolbox.
 				</figcaption>
 			</figure>
 

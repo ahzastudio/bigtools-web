@@ -4,13 +4,13 @@ import { Image } from 'astro:assets';
 import screenLogin from '../assets/img/screenshot_login.png';
 ---
 
-<Layout title="Panduan Token API - BIG Downloader Toolbox">
+<Layout title="Panduan Login & Token API - BIG Downloader Toolbox">
 	<article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
 		<nav aria-label="Breadcrumb" class="mb-6">
 			<ol class="flex items-center gap-2 text-xs font-mono text-ink-muted">
 				<li><a href="/" class="hover:text-accent transition-colors">Beranda</a></li>
 				<li aria-hidden="true">/</li>
-				<li class="text-ink" aria-current="page">Panduan Token API</li>
+				<li class="text-ink" aria-current="page">Panduan Login & Token API</li>
 			</ol>
 		</nav>
 
@@ -22,75 +22,82 @@ import screenLogin from '../assets/img/screenshot_login.png';
 				</svg>
 			</div>
 			<h1 class="font-display font-extrabold text-3xl sm:text-4xl text-ink">
-				Cara Mendapatkan Token API Ina-Geoportal
+				Login Otomatis INA-Geoportal (v4.1.0)
 			</h1>
 			<p class="text-base sm:text-lg text-ink-secondary leading-relaxed max-w-2xl">
-				Token akses diperlukan untuk autentikasi saat mengunduh data DEMNAS, BATNAS, dan RBI dari server Tanah Air Badan Informasi Geospasial (BIG).
+				Mulai versi 4.1.0, Anda tidak perlu lagi membuka Inspect (F12) atau menyalin token manual. Cukup login sekali melalui Tool #1 dan token akan tersimpan otomatis untuk DEMNAS, BATNAS, RBI, dan Peta Cetak RBI.
 			</p>
 		</header>
 
 		<section class="mt-8 rounded-xl border border-line bg-surface p-6 sm:p-8 space-y-6">
-			<h2 class="font-display font-bold text-xl sm:text-2xl text-ink">Langkah Pengambilan Token</h2>
+			<div class="flex flex-wrap items-center justify-between gap-2">
+				<h2 class="font-display font-bold text-xl sm:text-2xl text-ink">Cara Utama: Login Otomatis</h2>
+				<span class="font-mono text-xs text-accent font-medium">QGIS · ArcGIS Pro · ArcMap</span>
+			</div>
 
 			<ol class="space-y-6 text-ink-secondary leading-relaxed">
 				<li class="space-y-2">
-					<h3 class="font-display font-bold text-base sm:text-lg text-ink">1. Buka halaman login Ina-Geoportal</h3>
+					<h3 class="font-display font-bold text-base sm:text-lg text-ink">1. Buka Tool #1 (Login INA-Geoportal)</h3>
 					<p>
-						Jalankan Tool #1 di toolbox atau buka langsung halaman
+						Jalankan <strong class="text-ink">1. Login INA-Geoportal</strong> dari toolbar atau Processing Toolbox di QGIS, ArcGIS Pro, atau ArcMap. Di QGIS, klik tombol <strong class="text-ink">Login Otomatis</strong>; di ArcGIS Pro atau ArcMap, pilih mode <code class="font-mono text-xs bg-subtle px-1.5 py-0.5 rounded text-ink">Login Otomatis</code> lalu klik <strong class="text-ink">Run</strong>.
+					</p>
+				</li>
+
+				<li class="space-y-2">
+					<h3 class="font-display font-bold text-base sm:text-lg text-ink">2. Masuk dengan akun INA-Geoportal Anda</h3>
+					<p>
+						Jendela browser khusus plugin (Edge atau Chrome) akan terbuka langsung ke halaman resmi
 						<a
 							href="https://tanahair.indonesia.go.id/portal-web/login"
 							target="_blank"
 							rel="noopener noreferrer"
 							class="text-hydro font-medium underline"
 						>
-							Login Ina-Geoportal
+							INA-Geoportal
 						</a>.
-						Jangan langsung menekan tombol Masuk sebelum Developer Tools terbuka.
+						Login seperti biasa. Verifikasi keamanan tetap dijalankan resmi oleh server INA-Geoportal.
 					</p>
 				</li>
 
 				<li class="space-y-2">
-					<h3 class="font-display font-bold text-base sm:text-lg text-ink">2. Buka panel Network pada Developer Tools</h3>
+					<h3 class="font-display font-bold text-base sm:text-lg text-ink">3. Token terbaca dan tersimpan otomatis</h3>
 					<p>
-						Tekan tombol <kbd class="font-mono text-xs bg-subtle border border-line px-1.5 py-0.5 rounded text-ink">F12</kbd> pada keyboard (atau klik kanan lalu pilih <em>Inspect</em>), kemudian buka tab <strong class="text-ink">Network</strong>.
+						Begitu login berhasil, plugin membaca <code class="font-mono text-xs bg-subtle px-1.5 py-0.5 rounded text-ink">accessToken</code> dari sesi browser, menyimpannya ke <code class="font-mono text-xs bg-subtle px-1.5 py-0.5 rounded text-ink">~/.big_downloader/token.json</code>, lalu menutup jendela browser secara otomatis. Selanjutnya kolom <strong class="text-ink">API Token</strong> pada semua tool unduh boleh dikosongkan.
 					</p>
-				</li>
-
-				<li class="space-y-2">
-					<h3 class="font-display font-bold text-base sm:text-lg text-ink">3. Lakukan login akun</h3>
-					<p>
-						Isi username dan password akun Ina-Geoportal Anda, lalu klik tombol <strong class="text-ink">Masuk / Login</strong> sementara tab Network tetap terbuka.
-					</p>
-				</li>
-
-				<li class="space-y-2">
-					<h3 class="font-display font-bold text-base sm:text-lg text-ink">4. Cari request signin dan salin accessToken</h3>
-					<p>
-						Pada daftar permintaan Network, ketik <code class="font-mono text-xs bg-subtle px-1.5 py-0.5 rounded text-ink">signin</code> pada kolom filter lalu klik request tersebut. Buka tab <strong class="text-ink">Preview</strong> atau <strong class="text-ink">Response</strong>, kemudian salin nilai di dalam <code class="font-mono text-xs bg-subtle px-1.5 py-0.5 rounded text-ink">accessToken</code>.
-					</p>
-					<pre class="mt-2 bg-subtle border border-line rounded-md p-3 font-mono text-xs text-ink overflow-x-auto"><code>accessToken: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."</code></pre>
 				</li>
 			</ol>
 
 			<figure class="rounded-lg border border-line bg-subtle/40 overflow-hidden">
-				<div class="p-3">
+				<div class="p-3 flex justify-center">
 					<Image
 						src={screenLogin}
-						alt="Tangkapan layar Tool #1 Login INA-Geoportal di QGIS yang menampilkan panduan 8 langkah pengambilan token"
-						width={936}
-						height={846}
+						alt="Tangkapan layar dialog Login INA-Geoportal v4.1.0 di QGIS dengan tombol Login Otomatis, Hapus Sesi Browser, Salin Bookmarklet, dan Tempel Token Manual"
+						width={715}
+						height={347}
 						loading="lazy"
-						class="w-full h-auto block rounded border border-line/70"
+						class="w-full max-w-[715px] h-auto block rounded border border-line/70"
 					/>
 				</div>
 				<figcaption class="px-4 py-2.5 bg-subtle/80 border-t border-line text-xs text-ink-muted">
-					Tangkapan layar Tool #1 (Login INA-Geoportal) di QGIS beserta ringkasan urutan pengambilan token.
+					Dialog Login Otomatis INA-Geoportal v4.1.0 di QGIS beserta status masa berlaku token.
 				</figcaption>
 			</figure>
 
-			<div class="callout callout-warn">
-				<strong>Perhatian:</strong> Token API bersifat sementara (sekitar 1 sampai 2 jam). Jika proses unduhan berhenti dengan pesan Unauthorized, ulangi langkah di atas untuk mengambil token baru.
+			<div class="callout callout-info">
+				<strong>Perpanjangan cepat:</strong> Sesi browser disimpan terpisah di profil khusus plugin, sehingga saat masa berlaku token (~1 jam) habis, menjalankan Login Otomatis kembali biasanya langsung mengambil token baru tanpa mengetik ulang kata sandi. Gunakan tombol <strong class="text-ink">Hapus Sesi Browser</strong> bila ingin berganti akun.
 			</div>
+		</section>
+
+		<section class="mt-6 rounded-xl border border-line bg-surface p-6 sm:p-8 space-y-5">
+			<h2 class="font-display font-bold text-lg sm:text-xl text-ink">Metode Cadangan: Tempel Token Manual atau Bookmarklet</h2>
+			<p class="text-sm sm:text-base text-ink-secondary leading-relaxed">
+				Apabila komputer kerja membatasi pembukaan browser khusus plugin, Anda tetap dapat memakai tombol <strong class="text-ink">Salin Bookmarklet</strong> di dialog login atau mengambil token secara manual melalui panel Inspect browser:
+			</p>
+			<ol class="space-y-3 text-sm sm:text-base text-ink-secondary leading-relaxed list-decimal pl-5">
+				<li>Buka halaman login INA-Geoportal, tekan <kbd class="font-mono text-xs bg-subtle border border-line px-1.5 py-0.5 rounded text-ink">F12</kbd> (atau klik kanan lalu pilih <em>Inspect</em>), dan buka tab <strong class="text-ink">Network</strong>.</li>
+				<li>Masuk ke akun INA-Geoportal Anda saat tab Network terbuka.</li>
+				<li>Filter permintaan <code class="font-mono text-xs bg-subtle px-1.5 py-0.5 rounded text-ink">signin</code>, buka tab <strong class="text-ink">Response</strong>, salin nilai <code class="font-mono text-xs bg-subtle px-1.5 py-0.5 rounded text-ink">accessToken</code>, lalu tempel melalui tombol <strong class="text-ink">Tempel Token Manual</strong> atau langsung ke kolom API Token.</li>
+			</ol>
 		</section>
 
 		<nav aria-label="Panduan lanjutan" class="mt-8 pt-6 border-t border-line flex flex-wrap gap-3 justify-between">
