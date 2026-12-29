@@ -153,7 +153,7 @@ const arcmapShots = [
 				<!-- Left editorial column -->
 				<div class="lg:col-span-5 space-y-6">
 					<p class="font-mono text-xs sm:text-sm font-medium text-accent">
-						Rilis v4.1.0 · QGIS 3.22-4.x · ArcGIS Pro · ArcMap 10.x
+						Rilis v4.1.1 · QGIS 3.22-4.x · ArcGIS Pro · ArcMap 10.x
 					</p>
 
 					<h1 class="font-display font-extrabold text-[clamp(2rem,4.4vw,3.15rem)] leading-[1.12] text-ink">
@@ -169,7 +169,7 @@ const arcmapShots = [
 							href="#download"
 							class="min-h-[48px] px-6 inline-flex items-center justify-center rounded-md bg-accent hover:bg-accent-hover active:opacity-95 text-accent-ink text-sm sm:text-base font-semibold transition-colors"
 						>
-							Unduh Toolbox v4.1.0
+							Unduh Toolbox v4.1.1
 						</a>
 						<a
 							href="#tools"
@@ -251,13 +251,13 @@ const arcmapShots = [
 
 					<aside class="rounded-xl border border-line bg-surface p-5 space-y-3">
 						<div class="flex items-center justify-between gap-2">
-							<h3 class="font-display font-bold text-sm text-ink">Catatan Rilis v4.1.0</h3>
+							<h3 class="font-display font-bold text-sm text-ink">Catatan Rilis v4.1.1</h3>
 							<span class="font-mono text-xs text-accent font-medium">Terbaru</span>
 						</div>
 						<ul class="space-y-2 text-sm text-ink-secondary leading-relaxed list-disc pl-4">
-							<li><strong class="text-ink">Login Otomatis tanpa Inspect (F12):</strong> token INA-Geoportal disimpan ke cache lokal (<code class="font-mono text-xs text-ink">~/.big_downloader/token.json</code>) dan otomatis dipakai semua tool unduh.</li>
-							<li><strong class="text-ink">Filter Grid DEMNAS dinamis & auto-name:</strong> daftar grid mengikuti irisan poligon AOI (termasuk <code class="font-mono text-xs text-ink">Selected features only</code>), nama output terisi otomatis, serta validasi biner GeoTIFF dan ZIP.</li>
-							<li>Unduhan Batas Wilayah lebih cepat secara paralel dengan 100% vertex asli, verifikasi SSL penuh, dan kompatibel QGIS 3.22 hingga 4.x (PyQt6), ArcGIS Pro, serta ArcMap 10.x.</li>
+							<li><strong class="text-ink">Fallback DEMNAS via ImageServer BIG:</strong> saat API unduh resmi gangguan 5xx, plugin QGIS otomatis beralih ke layanan ArcGIS ImageServer publik BIG per tile dengan validasi piksel dan resolusi mengikuti batas <code class="font-mono text-xs text-ink">MaxPS</code> katalog.</li>
+							<li><strong class="text-ink">Error BIG lebih jelas &amp; token diredaksi:</strong> kegagalan server 5xx ditangani cepat dengan retry sekali, pesan error lisensi lebih akurat, dan nilai token API disamarkan dari log.</li>
+							<li><strong class="text-ink">Kompatibel <code class="font-mono text-xs text-ink">qgis_process</code> CLI &amp; lolos security scan:</strong> seluruh algoritma BIG termuat di CLI, publishable key Supabase tidak lagi disimpan sebagai literal sehingga pemindaian <code class="font-mono text-xs text-ink">detect-secrets</code> dan Bandit bersih.</li>
 						</ul>
 						<a
 							href="https://github.com/ahzastudio/bigtools-web/releases"
@@ -536,17 +536,17 @@ const arcmapShots = [
 		</div>
 	</section>
 
-	<!-- Section 5: Structured Download Center v4.1.0 -->
+	<!-- Section 5: Structured Download Center v4.1.1 -->
 	<section id="download" class="py-14 sm:py-20 lg:py-24 bg-subtle/60 border-t border-line">
 		<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
 			<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
 				<div class="space-y-2 max-w-2xl">
-					<p class="font-mono text-xs font-medium text-accent">Pusat Unduhan · v4.1.0</p>
+					<p class="font-mono text-xs font-medium text-accent">Pusat Unduhan · v4.1.1</p>
 					<h2 class="font-display font-bold text-2xl sm:text-3xl text-ink">
 						Pilih paket sesuai software GIS Anda.
 					</h2>
 					<p class="text-sm sm:text-base text-ink-secondary">
-						Seluruh paket v4.1.0 tersedia gratis untuk penggunaan personal, riset, maupun proyek GIS. Memerlukan koneksi internet saat dijalankan untuk verifikasi rilis dan akses server BIG.
+						Paket QGIS v4.1.1 dan paket ArcGIS Pro/ArcMap v4.1.0 tersedia gratis untuk penggunaan personal, riset, maupun proyek GIS. Memerlukan koneksi internet saat dijalankan untuk verifikasi lisensi dan akses server BIG.
 					</p>
 				</div>
 			</div>
@@ -568,21 +568,21 @@ const arcmapShots = [
 									class="w-8 h-8 object-contain"
 								/>
 							</div>
-							<span class="font-mono text-xs text-ink-muted">v4.1.0 · ZIP</span>
+							<span class="font-mono text-xs text-ink-muted">v4.1.1 · ZIP</span>
 						</div>
 						<div class="space-y-1.5">
 							<h3 class="font-display font-bold text-xl text-ink">QGIS Plugin</h3>
 							<p class="text-sm text-ink-secondary leading-relaxed">
-								Mendukung QGIS 3.22 hingga 3.44+ dan QGIS 4.x (PyQt6). Pasang lewat menu Plugins lalu Install from ZIP (<code class="font-mono text-xs text-ink">big_downloader_toolbox-4.1.0.zip</code>).
+								Mendukung QGIS 3.22 hingga 3.44+ dan QGIS 4.x (PyQt6). Pasang lewat menu Plugins lalu Install from ZIP (<code class="font-mono text-xs text-ink">big_downloader_toolbox-4.1.1.zip</code>).
 							</p>
 						</div>
 					</div>
 					<a
-						href="/assets/data/big_downloader_toolbox-4.1.0.zip"
-						download="big_downloader_toolbox-4.1.0.zip"
+						href="/assets/data/big_downloader_toolbox-4.1.1.zip"
+						download="big_downloader_toolbox-4.1.1.zip"
 						class="min-h-[46px] px-4 inline-flex items-center justify-center rounded-md bg-accent hover:bg-accent-hover text-accent-ink text-sm font-semibold transition-colors"
 					>
-						Unduh Plugin QGIS v4.1.0
+						Unduh Plugin QGIS v4.1.1
 					</a>
 				</div>
 
