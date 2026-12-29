@@ -257,7 +257,7 @@ const arcmapShots = [
 						<ul class="space-y-2 text-sm text-ink-secondary leading-relaxed list-disc pl-4">
 							<li><strong class="text-ink">Fallback DEMNAS via ImageServer BIG:</strong> saat API unduh resmi gangguan 5xx, plugin QGIS otomatis beralih ke layanan ArcGIS ImageServer publik BIG per tile dengan validasi piksel dan resolusi mengikuti batas <code class="font-mono text-xs text-ink">MaxPS</code> katalog.</li>
 							<li><strong class="text-ink">Error BIG lebih jelas &amp; token diredaksi:</strong> kegagalan server 5xx ditangani cepat dengan retry sekali, pesan error lisensi lebih akurat, dan nilai token API disamarkan dari log.</li>
-							<li><strong class="text-ink">Kompatibel <code class="font-mono text-xs text-ink">qgis_process</code> CLI &amp; lolos security scan:</strong> seluruh algoritma BIG termuat di CLI, publishable key Supabase tidak lagi disimpan sebagai literal sehingga pemindaian <code class="font-mono text-xs text-ink">detect-secrets</code> dan Bandit bersih.</li>
+							<li><strong class="text-ink">Kompatibel <code class="font-mono text-xs text-ink">qgis_process</code> CLI &amp; lolos security scan:</strong> seluruh algoritma BIG termuat di CLI, publishable key Supabase tidak lagi disimpan sebagai literal, dan akses enum <code class="font-mono text-xs text-ink">QPalette</code> memakai helper PyQt5/PyQt6 sehingga pemindaian <code class="font-mono text-xs text-ink">detect-secrets</code>, Bandit, Flake8, serta cek Qt6 bersih.</li>
 						</ul>
 						<a
 							href="https://github.com/ahzastudio/bigtools-web/releases"
